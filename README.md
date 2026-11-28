@@ -1,15 +1,54 @@
-# DSH 大肥鱼 sleep
+<p align="center">
+  <img src="./icon.png" alt="DSH 大肥鱼 sleep" width="128" height="128" />
+</p>
 
-`dsh-dafeifish-sleep` 按工作时间决定是否接受新的用户轮次。下班后新消息会被静默拒绝，已经开始的轮次可以继续。被拒绝的消息也不会在上班时补跑。
+<h1 align="center">DSH 大肥鱼 sleep</h1>
 
-## 本地安装
+<p align="center"><strong>让你的大飞鱼也加入放假的行列吧!</strong></p>
 
-使用 DeepSeek Harness `>=0.2.2-rc.5 <0.3.0-0`，把仓库目录交给 DSH 即可。插件直接加载 ESM 源码，配置 schema 由 DSH 宿主提供。
+<p align="center">按本地作息与北京时区节假日安排，静默拦截非工作时间的新消息。</p>
+
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.0--rc.2%20%3C0.3.0--0-2563eb.svg" alt="DSH >=0.2.0-rc.2 <0.3.0-0" />
+  <img src="https://img.shields.io/badge/Dependencies-Zero-16a34a.svg" alt="Zero Dependencies" />
+</p>
+
+`dsh-dafeifish-sleep` 按工作时间决定是否接受新的用户轮次。下班后新消息会被静默拒绝，已经开始的轮次可以继续，被拒绝的消息也不会在上班时补跑。
+
+## 安装
+
+要求 DeepSeek Harness `>=0.2.0-rc.2 <0.3.0-0`。插件直接加载 ESM 源码，零第三方运行时依赖，配置 schema 由 DSH 宿主提供。
+
+以下示例使用最常用的 `web` profile（也可替换为 `acp`、`headless` 或自定义 profile）。**安装完成后，需重启对应 profile 才会生效。**
+
+### 1. 从 GitHub 直装
 
 ```sh
-dsh plugin --profile my-profile add /path/to/dsh-dafeifish-sleep
-dsh --profile my-profile --dump-config
-dsh --profile my-profile
+dsh plugin --profile web add github:321sssrt-bit/dsh-dafeifish-sleep
+```
+
+> 若仓库为私有仓，需确保本机 `git` / `npm` 已具备对应仓库访问权限。
+
+### 2. 从本地目录或 `.tgz` 包安装
+
+```sh
+# 从本地仓库目录安装
+dsh plugin --profile web add /path/to/dsh-dafeifish-sleep
+
+# 或从打包后的 .tgz 安装
+dsh plugin --profile web add /path/to/dsh-dafeifish-sleep-0.1.0.tgz
+```
+
+### 3. 通过 DSH 桌面端 UI 安装
+
+打开 DSH 桌面端，进入 **Plugins → Add plugin**，填入上面的 GitHub 地址（`github:321sssrt-bit/dsh-dafeifish-sleep`）或本地目录 / `.tgz` 路径并确认安装。
+
+### 验证挂载与重启生效
+
+```sh
+dsh --profile web --dump-config
+dsh --profile web
 ```
 
 ## 设置
@@ -35,7 +74,11 @@ dsh --profile my-profile
 
 ## 自测
 
-1. 在支持版本的 DSH 测试 profile 中本地安装。用 `--dump-config` 确认插件已载入，再启动 profile。
+1. 在支持版本的 DSH 测试 profile 中本地安装。用 `--dump-config` 确认插件出现在合成配置中，再重启并启动对应 profile。
 2. 把上下班时间设为相同值，在普通会话里发一条消息。预期没有回复，`sleep.jsonl` 新增一条 `outside-hours`。
 3. 保持同一作息，把日志中的 `agentId` 加进 `allowIds` 后再次发送。预期恢复回复。移除白名单后关闭 `enabled`，预期也能回复。
 4. 恢复实际作息和开关。开发时在仓库根目录运行 `node --check index.js && node --test test/sleep.test.js`，测试使用临时目录和模拟节假日响应。
+
+## License
+
+本项目采用 [MIT License](./LICENSE) 开源协议。
