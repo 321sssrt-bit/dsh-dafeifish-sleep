@@ -41,8 +41,7 @@ function holidayDays(data, year) {
   }
   const days = new Map()
   for (const { date, isOffDay } of data.days) {
-    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(date) ||
-        !date.startsWith(`${year}-`) || typeof isOffDay !== 'boolean') {
+    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(date) || typeof isOffDay !== 'boolean') {
       throw new Error('节假日条目无效')
     }
     days.set(date, isOffDay)
@@ -74,7 +73,7 @@ async function loadHolidays(dir, year) {
     }
     const temporary = `${path}.${randomUUID()}.tmp`
     try {
-      await mkdir(dir, { recursive: true })
+      await mkdir(dir, { recursive: true, mode: 0o700 })
       await writeFile(temporary, JSON.stringify(data))
       await rename(temporary, path)
     } catch {
@@ -126,8 +125,15 @@ export function apply(ctx, config) {
             ? localParts(format, now.getTime() - (720 + Number(today.hour) * 60 + Number(today.minute)) * 60_000)
             : today
           const workDay = config.workDays.get().includes(weekdays.indexOf(shift.weekday) + 1)
-          const days = beijing.has(timezone) ? await holidays(shift.year) : undefined
-          const offDay = days?.get(dateOf(shift))
+          let offDay
+          if (beijing.has(timezone)) {
+            const date = dateOf(shift)
+            offDay = (await holidays(shift.year))?.get(date)
+            // New Year notices can include dates in the previous December.
+            if (offDay === undefined && shift.month === '12') {
+              offDay = (await holidays(String(Number(shift.year) + 1)))?.get(date)
+            }
+          }
           reason = offDay === true ? 'holiday' : undefined
           if (offDay === undefined && !workDay) reason = 'non-workday'
         }

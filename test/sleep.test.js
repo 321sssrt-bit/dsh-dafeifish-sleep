@@ -14,7 +14,6 @@ const hook = registerHooks({
 })
 const { apply } = await import('../index.js')
 hook.deregister()
-
 const reject = { kind: 'reject' }
 const payload = { step: 1, agent: { id: 'fish' }, messages: [{ source: { id: 'friend' }, content: 'private' }] }
 
@@ -61,23 +60,24 @@ test('左闭右开，开关热更新，白名单仅认 agent.id，续步和空�
   assert.equal(await run(late), 'enter')
 })
 
-test('北京时区按开班日识别放假和补班，并发去重且写入缓存', async t => {
-  const data = { year: 2025, days: [{ date: '2025-01-01', isOffDay: true },
-    { date: '2025-01-04', isOffDay: false }] }
+test('北京时区按开班日识别跨年放假和补班，并发去重且写入缓存', async t => {
+  const data = { year: 2019, days: [{ date: '2018-12-31', isOffDay: true },
+    { date: '2019-01-01', isOffDay: true }, { date: '2019-02-02', isOffDay: false }] }
   const { run, values, fetch, dir } = await setup(t, {
     timezone: 'PRC', workStart: '22:00', workEnd: '06:00',
-  }, async () => ({ ok: true, json: async () => data }))
-  const holiday = '2025-01-01T19:00Z'
+  }, async url => ({ ok: true, json: async () => url.endsWith('/2019.json') ? data :
+    { year: 2018, days: [{ date: '2018-01-01', isOffDay: true }] } }))
+  const holiday = '2018-12-31T19:00Z'
   assert.deepEqual(await Promise.all([run(holiday), run(holiday)]), [reject, reject])
-  assert.equal(await run('2025-01-04T19:00Z'), 'enter')
-  assert.deepEqual(await run('2025-01-04T22:00Z'), reject)
-  assert.deepEqual(JSON.parse(await readFile(join(dir, 'holidays-2025.json'), 'utf8')), data)
+  assert.deepEqual(await run('2019-01-01T19:00Z'), reject)
+  assert.equal(await run('2019-02-02T19:00Z'), 'enter')
+  assert.deepEqual(await run('2019-02-02T22:00Z'), reject)
+  assert.deepEqual(JSON.parse(await readFile(join(dir, 'holidays-2019.json'), 'utf8')), data)
   values.timezone = 'Asia/Tokyo'
   assert.equal(await run(holiday), 'enter')
-  assert.deepEqual(await run('2025-01-04T19:00Z'), reject)
-  assert.equal(fetch.mock.callCount(), 1)
+  assert.deepEqual(await run('2019-02-02T19:00Z'), reject)
+  assert.equal(fetch.mock.callCount(), 2)
 })
-
 test('拉取失败降级，坏时区放行，下游错误原样透传一次', async t => {
   const { run, values, fetch, warnings } = await setup(t, { timezone: 'Asia/Shanghai' })
   const work = '2025-01-02T01:00Z'

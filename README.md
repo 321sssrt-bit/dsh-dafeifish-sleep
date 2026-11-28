@@ -29,6 +29,8 @@ dsh --profile my-profile
 
 仅北京时区（`Asia/Shanghai` 及其历史别名）会参考 [holiday-cn](https://github.com/NateScarlet/holiday-cn)。法定放假关闭当日班次，调休补班开启当日班次。首次需要某年的数据时依次检查内存和本地缓存，再尝试 jsDelivr 与 GitHub Raw，每个来源最多等待 1.5 秒。两个来源均不可用时告警并按 `workDays` 处理，五分钟后可重试。成功获取的数据保存为 `holidays-<year>.json`，重启可复用。
 
+元旦安排可能收录在下一年的文件里。12 月的日期在当年数据中找不到时，插件会查下一年的文件。
+
 缓存与日志位于 `$DSH_HOME/dafeifish-sleep/`。支持 `~/` 开头的路径，未设置时使用 `~/.dsh`。每次拒绝尝试向 `sleep.jsonl` 追加时间戳、本地日期和时间、时区、agent ID 和原因。写入失败时告警，仍然拒绝该轮。
 
 ## 自测
