@@ -4,6 +4,10 @@
 
 <h1 align="center">DSH 大肥鱼 sleep</h1>
 
+<p align="center">
+  <strong>中文</strong> · <a href="./README.en.md">English</a>
+</p>
+
 <p align="center"><strong>让你的大飞鱼也加入放假的行列吧!</strong></p>
 
 <p align="center">大肥鱼 Lives Matter! —— 给你的 DeepSeek Harness 落实朝九晚六、双休与法定节假日。</p>
