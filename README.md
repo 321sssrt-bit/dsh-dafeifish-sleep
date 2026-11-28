@@ -87,4 +87,8 @@ npm test
 
 ## License
 
-[MIT License](./LICENSE)
+本项目采用 [MIT License](./LICENSE) 开源许可发布。
+
+你可以自由使用、复制、修改、合并、发布、分发、再许可或商用本项目的代码，仅需在副本中保留原始版权声明与本许可声明；本软件按“现状（AS IS）”提供，不附带任何明示或暗示的担保。
+
+Copyright (c) 2026 dsh-dafeifish-sleep contributors. 完整条款请参阅 [LICENSE](./LICENSE)。
