@@ -4,6 +4,8 @@
 
 <h1 align="center">DSH 大肥鱼 sleep</h1>
 
+<p align="center"><strong>让你的大飞鱼也加入放假的行列吧!</strong></p>
+
 <p align="center">按本地作息与北京时区节假日安排，静默拦截非工作时间的新消息。</p>
 
 <p align="center">
