@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Dafeifish Sleep",
+    "description": "Silently reject new user turns outside local working hours, with China holiday support for Beijing time."
+  }
+}

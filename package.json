@@ -2,20 +2,45 @@
   "name": "dsh-dafeifish-sleep",
   "version": "0.1.0",
   "description": "DSH 大肥鱼 sleep：按本地作息拦截非工作时间的新消息",
+  "icon": "./icon.png",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "sleep",
+    "schedule",
+    "holiday"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/321sssrt-bit/dsh-dafeifish-sleep.git"
+  },
   "type": "module",
   "license": "MIT",
   "private": true,
   "exports": {
     ".": "./index.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
   },
-  "files": ["index.js", "cordis.patch.yml"],
-  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "icon.png",
+    "locale/*.json"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" }
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
   },
   "peerDependencies": {
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/schemastery": ">=3.18.0 <4"
   },
-  "scripts": { "test": "node --test test/sleep.test.js" }
+  "scripts": {
+    "test": "node --test test/sleep.test.js"
+  }
 }
