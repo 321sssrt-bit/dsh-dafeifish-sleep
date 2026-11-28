@@ -72,7 +72,7 @@ dsh --profile web
 
 ## 自测
 
-1. 在支持版本的 DSH 测试 profile 中本地安装。用 `--dump-config` 确认插件已载入，再重启并启动对应 profile。
+1. 在支持版本的 DSH 测试 profile 中本地安装。用 `--dump-config` 确认插件出现在合成配置中，再重启并启动对应 profile。
 2. 把上下班时间设为相同值，在普通会话里发一条消息。预期没有回复，`sleep.jsonl` 新增一条 `outside-hours`。
 3. 保持同一作息，把日志中的 `agentId` 加进 `allowIds` 后再次发送。预期恢复回复。移除白名单后关闭 `enabled`，预期也能回复。
 4. 恢复实际作息和开关。开发时在仓库根目录运行 `node --check index.js && node --test test/sleep.test.js`，测试使用临时目录和模拟节假日响应。
