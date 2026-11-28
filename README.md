@@ -28,8 +28,6 @@
 dsh plugin --profile web add github:321sssrt-bit/dsh-dafeifish-sleep
 ```
 
-> 若仓库为私有仓，需确保本机 `git` / `npm` 已具备对应仓库访问权限。
-
 ### 2. 从本地目录或 `.tgz` 包安装
 
 ```sh
