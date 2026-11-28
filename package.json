@@ -1,0 +1,21 @@
+{
+  "name": "dsh-dafeifish-sleep",
+  "version": "0.1.0",
+  "description": "DSH 大肥鱼 sleep：按本地作息拦截非工作时间的新消息",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "cordis.patch.yml"],
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "scripts": { "test": "node --test test/sleep.test.js" }
+}
